@@ -1,0 +1,292 @@
+/* ==========================================================================
+   Sistem Desain Komik-Ku: Kertas Tankoubon & Tinta Sumi
+   Seluruh pasangan warna telah diuji memenuhi kontras WCAG AA (>= 4.5:1).
+   ========================================================================== */
+
+:root,
+[data-tema='siang'] {
+  --latar-utama: #f7f3ea;
+  --latar-sekunder: #efe9dc;
+  --latar-kartu: #fffdf8;
+  --latar-masukan: #ffffff;
+  --tinta-utama: #171514;
+  --tinta-sekunder: #4e4a45;
+  --garis-tinta: #171514;
+  --garis-halus: #cfc6b6;
+  --aksen: #c2272d;
+  --aksen-tekan: #9e1c21;
+  --teks-atas-aksen: #ffffff;
+  --aksen-halus: #fae8e8;
+  --bayangan-cetak: #171514;
+  --fokus-cincin: #c2272d;
+  --status-sukses: #1b6b3a;
+  --status-galat: #b42318;
+  color-scheme: light;
+}
+
+[data-tema='malam'] {
+  --latar-utama: #121110;
+  --latar-sekunder: #1c1a18;
+  --latar-kartu: #1c1a18;
+  --latar-masukan: #262320;
+  --tinta-utama: #f2ece1;
+  --tinta-sekunder: #beb6a8;
+  --garis-tinta: #524b43;
+  --garis-halus: #332f2a;
+  --aksen: #b82026;
+  --aksen-tekan: #991a1f;
+  --aksen-tautan: #f06a6e;
+  --teks-atas-aksen: #ffffff;
+  --aksen-halus: #33191a;
+  --bayangan-cetak: #000000;
+  --fokus-cincin: #f06a6e;
+  --status-sukses: #52c47d;
+  --status-galat: #f97066;
+  color-scheme: dark;
+}
+
+[data-tema='siang'] {
+  --aksen-tautan: #c2272d;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--latar-utama);
+  color: var(--tinta-utama);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Pastikan setiap kontrol interaktif memberi isyarat kursor pointer (aturan R-39) */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+input[type='checkbox']:not(:disabled),
+input[type='radio']:not(:disabled),
+label[for],
+[role='button']:not([aria-disabled='true']),
+[role='tab']:not([aria-disabled='true']) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--fokus-cincin);
+  outline-offset: 2px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol {
+  margin-top: 0;
+}
+
+.tautan-lewati {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--aksen);
+  color: var(--teks-atas-aksen);
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--garis-tinta);
+}
+
+.tautan-lewati:focus {
+  left: 0.75rem;
+}
+
+.wadah {
+  width: min(1240px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .wadah {
+    width: min(1240px, 100% - 3rem);
+  }
+}
+
+.hanya-pembaca-layar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.angka-sejajar {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tombol standar bergaya panel cetak */
+.tombol-utama {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  background-color: var(--aksen);
+  color: var(--teks-atas-aksen);
+  border: 2px solid var(--garis-tinta);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.tombol-utama:hover:not(:disabled) {
+  background-color: var(--aksen-tekan);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--bayangan-cetak);
+}
+
+.tombol-utama:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.tombol-sekunder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.125rem;
+  background-color: var(--latar-kartu);
+  color: var(--tinta-utama);
+  border: 1.5px solid var(--garis-tinta);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.925rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.tombol-sekunder:hover:not(:disabled) {
+  background-color: var(--latar-sekunder);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--bayangan-cetak);
+}
+
+.tombol-sekunder:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.tombol-utama:disabled,
+.tombol-sekunder:disabled {
+  opacity: 0.5;
+}
+
+.kisi-komik {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+@media (min-width: 640px) {
+  .kisi-komik {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .kisi-komik {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+}
+
+.chip-genre {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.35rem 0.75rem;
+  background: var(--latar-kartu);
+  color: var(--tinta-utama);
+  border: 1.5px solid var(--garis-tinta);
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.chip-genre:hover {
+  background: var(--aksen);
+  color: var(--teks-atas-aksen);
+}
+
+.kepala-bagian {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.judul-bagian {
+  margin-bottom: 0.25rem;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 800;
+}
+
+.subjudul-bagian {
+  margin-bottom: 0;
+  font-size: 0.92rem;
+  color: var(--tinta-sekunder);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
